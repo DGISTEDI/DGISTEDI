@@ -151,3 +151,9 @@ if(heroSlider){
   updateGlow();
   startAuto();
 }
+
+/* KR / EN toggle: Korean by default, choice remembered in this browser */
+(()=>{const root=document.documentElement;const btn=document.querySelector('.lang-btn');
+const set=l=>{root.dataset.lang=l;root.lang=l;try{localStorage.setItem('edi-lang',l)}catch(e){}};
+set(root.dataset.lang==='en'?'en':'ko');
+if(btn)btn.addEventListener('click',()=>set(root.dataset.lang==='ko'?'en':'ko'))})();

@@ -22,3 +22,9 @@ HTML/CSS/JS로만 된 정적 사이트라서 GitHub Pages에 그대로 올리면
 - `css/style.css` 기본 스타일, `css/theme-navy.css` 네이비 테마와 추가 섹션, `css/lab-life.css`
 - `js/main.js` 슬라이드, 논문 연도 필터, 모바일 메뉴
 - `assets/`, `images/` 이미지
+
+## 한국어 / English 전환
+
+- 모든 페이지 오른쪽 위 **KR | EN** 버튼으로 언어를 바꿉니다. 기본은 한국어이고, 고른 언어는 방문자 브라우저에 기억됩니다.
+- 문구는 `<span lang="en">…</span><span lang="ko">…</span>`처럼 영어와 한국어가 짝으로 들어 있습니다. 한쪽을 고칠 때 짝도 함께 고쳐 주세요.
+- 논문 제목, 사람 이름, 이메일처럼 짝이 없는 글자는 두 언어에서 똑같이 보입니다.

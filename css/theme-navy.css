@@ -252,3 +252,40 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offse
 /* v9: Seeing — TEM spans the full figure column, in-situ photo below */
 #seeing .pillar-figs{flex-direction:column}
 #seeing .pf{flex:none!important;width:100%}
+
+/* ---------- v10: KR / EN toggle (KR default) ---------- */
+html[data-lang="ko"] [lang="en"]:not(html),html[data-lang="en"] [lang="ko"]:not(html){display:none!important}
+body{font-family:'DM Sans','Pretendard Variable',Pretendard,system-ui,sans-serif}
+h1,h2,h3,.footer-title,.brand,.pillar-num,.hook-stat b,.learn-card i,.pillar-nav a{font-family:Manrope,'Pretendard Variable',Pretendard,system-ui,sans-serif}
+html[data-lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
+html[data-lang="ko"] h1,html[data-lang="ko"] h2{letter-spacing:-.02em;line-height:1.2}
+html[data-lang="ko"] .slide h1{font-size:clamp(2.2rem,4.6vw,4rem)}
+.slide .lead[lang="ko"]{font-size:1.05rem;color:#d5e2f3}
+.lang-btn{display:inline-flex;align-items:center;gap:2px;margin-left:14px;padding:3px;border-radius:999px;border:1px solid #2b4a78;background:#0c182c;cursor:pointer;font:700 .78rem Manrope,sans-serif;flex:none}
+.lang-btn span{padding:6px 10px;border-radius:999px;color:#9db0cb;transition:.2s}
+html[data-lang="ko"] .lang-btn [data-l="ko"],html[data-lang="en"] .lang-btn [data-l="en"]{background:var(--teal);color:#06101f}
+.lang-btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:900px){.lang-btn{margin-left:auto;margin-right:8px;order:2}.menu-btn{order:3}}
+
+/* Seeing: wide cryo-EM figure on top, in-situ photo smaller below */
+#seeing .pf-cryo img{aspect-ratio:auto;height:auto}
+#seeing .pf-insitu{width:62%}
+@media(max-width:900px){#seeing .pf-insitu{width:100%}}
+@media(min-width:901px){.main-nav{margin-left:auto}}
+/* language spans must not pick up styles meant for the outer span */
+.slide h1>span[lang]{color:inherit}
+.slide h1>span[lang] span{color:var(--lime)}
+.chips span span,.contact-list span span,.contact-list a span{padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit}
+.pi-item b span,.fund-list b span,.fund-list em span{display:inline;color:inherit;font-size:inherit}
+
+/* research figures: square corners */
+.pillar .pf,.pillar .pf img{border-radius:0}
+/* Seeing: square cryo-TEM and in-situ photo side by side, like the other sections */
+#seeing .pillar-figs{flex-direction:row}
+#seeing .pf-cryo{flex:1!important;width:auto}
+#seeing .pf-insitu{flex:1.662!important;width:auto}
+/* Seeing: larger cryo-TEM (full figure column) so the Li lattice fringes are visible, in-situ photo below */
+#seeing .pillar-figs{flex-direction:column}
+#seeing .pf-cryo{flex:none!important;width:100%}
+#seeing .pf-insitu{flex:none!important;width:62%}
+@media(max-width:900px){#seeing .pf-insitu{width:100%}}
