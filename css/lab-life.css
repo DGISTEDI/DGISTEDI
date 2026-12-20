@@ -1,0 +1,39 @@
+/* Lab Life page styles (v64: split out of style.css so the page always loads the current rules).
+   One event = one card. Each card holds its own photo gallery. */
+
+.event-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(28px,4vw,48px);box-shadow:0 10px 30px rgba(74,13,32,.06)}
+
+/* Desktop: the card is half the width and half the height of the full-width card (about 1/4 of the area), centred.
+   Title, text and padding are scaled down to match. Phones keep the full width. */
+@media(min-width:901px){
+  .event-card{width:50%;max-width:600px;margin-inline:auto;padding:clamp(16px,1.6vw,24px);border-radius:12px}
+  .event-card h2{font-size:clamp(1.3rem,1.8vw,1.8rem)}
+  .event-card .eyebrow{font-size:.66rem;margin-bottom:8px}
+  .event-card .muted{font-size:.85rem;margin-bottom:16px}
+  .event-card .lab-gallery{gap:12px}
+  .event-card .lab-item figcaption{font-size:.72rem;margin-top:6px}
+  /* v65: desktop card shows all four photos in one row of thumbnails, so its height drops too (area about 1/4) */
+  .event-card .lab-gallery{grid-template-columns:repeat(4,1fr);gap:10px}
+  .event-card .lab-item.lab-feature{grid-column:auto}
+  .event-card .lab-item img,
+  .event-card .lab-item.is-portrait img,
+  .event-card .lab-item.lab-feature img{aspect-ratio:1/1}
+  .event-card .lab-item img.is-contain{aspect-ratio:4/3}
+}
+
+.event-card+.event-card{margin-top:48px}
+.event-card .section-head{margin-bottom:12px}
+.event-card .muted{margin:0 0 28px}
+
+.lab-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.lab-item{margin:0}
+.lab-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#efe3e7}
+.lab-item.is-portrait img{aspect-ratio:3/4}
+/* The lunch photo is 4:3 and its people sit near the edges, so show the whole frame instead of cropping */
+.lab-item img.is-contain{aspect-ratio:4/3;object-fit:contain;background:#efe3e7}
+.lab-item.lab-feature{grid-column:1 / span 2}
+.lab-item.lab-feature img{aspect-ratio:3/2}
+.lab-item figcaption{margin-top:12px;color:var(--muted);font-size:.92rem}
+
+@media(max-width:900px){.lab-gallery{grid-template-columns:1fr 1fr}.lab-item.lab-feature{grid-column:1 / -1}}
+@media(max-width:620px){.lab-gallery{grid-template-columns:1fr}.lab-item.lab-feature{grid-column:auto}.lab-item img,.lab-item.is-portrait img,.lab-item.lab-feature img{aspect-ratio:4/3}}
